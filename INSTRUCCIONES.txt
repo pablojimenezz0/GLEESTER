@@ -1,0 +1,15 @@
+GLEESTER — PORTADA ANIMADA E ICONO
+
+Sube al repositorio GitHub GLEESTER los archivos:
+index.html, admin.html, index_2.js, admin_2.js, config.js, gleester-logo.png, gleester-espiral.png, gleester-letras.png, favicon.png, apple-touch-icon.png, icon-192.png, icon-512.png, manifest.webmanifest.
+
+El archivo config.js INCLUIDO ya tiene la configuración pública de Supabase utilizada durante esta conversación. No incluye claves de administrador ni contraseñas.
+
+Para evitar cambios en la base de datos no hace falta volver a ejecutar supabase_setup.sql.
+
+Tras Commit changes y despliegue Ready en Vercel, abre gleester.vercel.app y recarga.
+
+Icono en iPhone: Safari > Compartir > Añadir a pantalla de inicio.
+En ordenador: Chrome > menú de tres puntos > Guardar y compartir/Instalar página como aplicación (si aparece).
+
+La animación no añade audios a Supabase; se conserva el sistema existente.
