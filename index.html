@@ -26,7 +26,7 @@
 .intro-art{position:relative;width:min(87vw,410px,53vh);aspect-ratio:1/1;flex:0 0 auto;isolation:isolate}
 .intro-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .intro-spiral{animation:gleester-rotate 22s linear infinite;transform-origin:center center;will-change:transform}
-.intro-wordmark{z-index:1;filter:drop-shadow(0 8px 10px #0005)}
+.intro-wordmark{z-index:1;filter:drop-shadow(0 8px 10px #0005);transform:scale(1.13)}
 @keyframes gleester-rotate{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.intro-spiral{animation:none}}
 
@@ -60,13 +60,19 @@ body.playing-card main{display:none!important}
 .card-audio-status{margin:0;width:100%;max-width:520px;flex:0 0 auto;text-align:center;color:#cad3e6;font-size:11px;line-height:1.3;min-height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-height:590px){.card-screen{gap:5px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.mode-switch{min-height:42px}.card-actions{gap:6px}.card-actions button{min-height:41px;border-radius:12px}.spin-ring{width:min(84vw,100%,45dvh)}}
 @media (prefers-reduced-motion:reduce){.spin-ring img{animation:none}}
-</style><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"></head><body><section id="intro" class="intro" aria-label="GLEESTER inicio"><div class="intro-art" role="img" aria-label="GLEESTER, logotipo amarillo con una mano y espiral multicolor"><img class="intro-spiral" src="gleester-espiral.png" alt="" aria-hidden="true"><img class="intro-wordmark" src="gleester-letras.png" alt="" aria-hidden="true"></div><button type="button" id="startGame">JUGAR</button><p>Escanea el código QR de una carta para escuchar su canción misteriosa.</p><a class="adminlink" href="admin.html">Administrar audios</a></section><section id="cardScreen" class="card-screen hidden" aria-label="Carta GLEESTER" aria-hidden="true">
+
+/* Espiral circular elegante: nueva gráfica transparente, animación independiente,
+   aro interior más próximo al botón Play. No cambia el icono instalado. */
+.intro-art{width:min(87vw,410px,53vh)}
+.intro-art .intro-spiral{transform-origin:50% 50%;object-fit:contain}
+.spin-ring img{width:100%;height:100%;object-fit:contain;transform-origin:50% 50%}
+</style><link rel="icon" type="image/png" href="favicon.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="manifest" href="manifest.webmanifest"></head><body><section id="intro" class="intro" aria-label="GLEESTER inicio"><div class="intro-art" role="img" aria-label="GLEESTER, logotipo amarillo con una mano y espiral multicolor"><img class="intro-spiral" src="gleester-espiral.png?v=4" alt="" aria-hidden="true"><img class="intro-wordmark" src="gleester-letras.png?v=4" alt="" aria-hidden="true"></div><button type="button" id="startGame">JUGAR</button><p>Escanea el código QR de una carta para escuchar su canción misteriosa.</p><a class="adminlink" href="admin.html">Administrar audios</a></section><section id="cardScreen" class="card-screen hidden" aria-label="Carta GLEESTER" aria-hidden="true">
  <div class="mode-switch" role="group" aria-label="Modalidad de juego">
   <button id="cardOriginal" class="selected" type="button" aria-pressed="true">ORIGINAL HITS</button>
   <button id="cardGlee" type="button" aria-pressed="false">GLEE EXPERT</button>
  </div>
  <div class="card-stage">
-  <div class="spin-ring" id="cardSpiral"><img src="gleester-espiral.png" alt="" aria-hidden="true"><button type="button" id="cardPlay" class="spin-play" aria-label="Reproducir canción misteriosa" disabled><span>▶</span></button></div>
+  <div class="spin-ring" id="cardSpiral"><img src="gleester-espiral.png?v=4" alt="" aria-hidden="true"><button type="button" id="cardPlay" class="spin-play" aria-label="Reproducir canción misteriosa" disabled><span>▶</span></button></div>
   <div id="cardAnswer" class="card-answer" aria-live="polite"></div>
  </div>
  <div class="card-actions"><button id="cardReveal" class="card-reveal" type="button">REVELAR RESPUESTA</button>
