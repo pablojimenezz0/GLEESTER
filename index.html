@@ -258,15 +258,49 @@ button{touch-action:manipulation}
  .intro-art{display:none}.intro-kicker{display:none}.intro{padding:6px 10px}
  .home-panel{width:min(96vw,540px)}.intro .home-mode{min-height:0}.home-hint{display:none}
 }
+
+/* GLEESTER 2.2 · ajustes minimalistas */
+.intro{justify-content:center!important;gap:18px!important;padding:max(24px,env(safe-area-inset-top)) 22px max(26px,env(safe-area-inset-bottom))!important;overflow:hidden}
+.intro-art{width:min(78vw,320px,42dvh)!important;min-height:180px!important;margin:0 auto!important}
+.intro-kicker{margin:0!important;color:#d8c6ef!important;font-size:12px!important;letter-spacing:3px!important}
+.minimalist-home{width:min(82vw,320px)!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;flex-direction:column;gap:10px}
+.minimalist-home h1,.minimalist-home .home-hint,.minimalist-home .home-modes{display:none!important}
+.intro .home-scan{margin:0!important;border-radius:14px!important;font-size:18px!important;min-height:58px!important}
+.intro .home-rules{margin:0!important;background:transparent!important;border:0!important;color:#e6eefb!important;padding:10px 8px!important;font-size:15px!important;text-decoration:underline;text-underline-offset:4px}
+.card-number{display:none!important}
+.card-topbar{width:min(100%,520px)!important;justify-content:space-between!important}
+.card-stage,.card-flip-frame{display:grid!important;place-items:center!important}
+.spin-ring{margin:0 auto!important}
+.card-screen{position:fixed}
+.card-screen > *{position:relative;z-index:1}
+.card-screen.is-revealed::before{content:"";position:absolute;inset:0;background:rgba(6,17,47,.44);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:0}
+.card-screen.is-revealed .card-topbar,
+.card-screen.is-revealed .mode-switch,
+.card-screen.is-revealed .card-actions,
+.card-screen.is-revealed .card-audio-status,
+.card-screen.is-revealed .card-audio-retry{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.card-screen.is-revealed .card-stage{flex:1 1 auto;z-index:2}
+.card-screen.is-revealed .card-flip-frame{width:min(100%,520px)!important;height:auto!important}
+.card-screen.is-revealed .spin-ring{display:none!important}
+.card-answer{z-index:3}
+.card-answer .revealed[data-season]{box-shadow:0 22px 55px rgba(0,0,0,.25)!important}
+.scanner-dialog{padding:16px 16px 18px!important}
+.scanhead strong{font-size:22px!important;color:#ffdc80!important;letter-spacing:.2px}
+.closecam{padding:0!important;width:46px!important;height:46px!important;display:grid!important;place-items:center!important;font-size:28px!important;border-radius:14px!important}
+.scan-help,.scan-error,.scan-note,.scan-manual{display:none!important}
+.scan-retry{margin-top:12px!important}
+@media (max-width:390px){.intro-art{width:min(74vw,250px,38dvh)!important;min-height:150px!important}.intro .home-scan{font-size:16px!important}.intro .home-rules{font-size:14px!important}}
 </style><link rel="icon" type="image/png" href="favicon.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="manifest" href="manifest.webmanifest"></head><body><section id="intro" class="intro" aria-label="Inicio GLEESTER">
   <div class="intro-art" role="img" aria-label="Logotipo GLEESTER, espiral y mano formando la L"><img class="intro-spiral" src="gleester-espiral.png?v=4" alt="" aria-hidden="true"><img class="intro-wordmark" src="gleester-letras.png?v=4" alt="" aria-hidden="true"></div>
   <p class="intro-kicker">EL JUEGO MUSICAL DE GLEE</p>
-  <div class="home-panel"><h1>Elige tu modalidad</h1><div class="home-modes" role="group" aria-label="Modalidad de juego">
-    <button type="button" class="home-mode selected" id="homeOriginal" aria-pressed="true"><span class="home-mode-symbol" aria-hidden="true">◉</span><strong>ORIGINAL HITS</strong><small>Ordena por el año original de la canción</small></button>
-    <button type="button" class="home-mode" id="homeGlee" aria-pressed="false"><span class="home-mode-symbol" aria-hidden="true">♫</span><strong>GLEE EXPERT</strong><small>Ordena por temporada y episodio</small></button>
-  </div><button type="button" id="startGame" class="home-scan"><span aria-hidden="true">▣</span> Escanear una carta</button>
-  <button type="button" class="home-rules" data-open-rules>ⓘ &nbsp; Cómo se juega</button>
-  <p class="home-hint">Escucha sin pistas y revela la respuesta cuando hayas colocado la carta.</p></div>
+  <div class="home-panel minimalist-home">
+    <div class="home-modes sr-home" role="group" aria-label="Modalidad de juego" hidden>
+      <button type="button" class="home-mode selected" id="homeOriginal" aria-pressed="true"><span class="home-mode-symbol" aria-hidden="true">◉</span><strong>ORIGINAL HITS</strong><small>Ordena por el año original de la canción</small></button>
+      <button type="button" class="home-mode" id="homeGlee" aria-pressed="false"><span class="home-mode-symbol" aria-hidden="true">♫</span><strong>GLEE EXPERT</strong><small>Ordena por temporada y episodio</small></button>
+    </div>
+    <button type="button" id="startGame" class="home-scan"><span aria-hidden="true">▣</span> Escanear una carta</button>
+    <button type="button" class="home-rules" data-open-rules>Manual de instrucciones</button>
+  </div>
 </section><section id="cardScreen" class="card-screen hidden" aria-label="Carta GLEESTER" aria-hidden="true">
  <div class="card-topbar"><button type="button" id="cardHome" class="card-icon" aria-label="Volver al inicio">⌂</button><span id="cardNumber" class="card-number">CARTA 001</span><button type="button" class="card-icon" data-open-rules aria-label="Ver las reglas">?</button></div>
  <div class="mode-switch" role="group" aria-label="Modalidad de juego">
@@ -296,12 +330,12 @@ button{touch-action:manipulation}
 </div>
 <div id="scannerModal" class="scanner-modal hidden" role="dialog" aria-modal="true" aria-label="Escanear código QR">
   <div class="scanner-dialog">
-    <div class="scanhead"><strong>Escanear carta GLEESTER</strong><button class="closecam" id="closeScanner" type="button">Cerrar ✕</button></div>
+    <div class="scanhead"><strong>Escaneador GLEEK</strong><button class="closecam" id="closeScanner" type="button" aria-label="Cerrar escáner">✕</button></div>
     <div class="video-wrap"><video id="cameraView" playsinline muted autoplay></video><div class="scanner-frame"></div></div>
-    <p class="scan-help" id="scannerStatus" role="status">Coloca el QR de la carta dentro del recuadro. La canción permanecerá oculta.</p>
+    <p class="scan-help hidden" id="scannerStatus" role="status">Coloca el QR de la carta dentro del recuadro. La canción permanecerá oculta.</p>
     <p class="scan-error hidden" id="scannerError" role="alert"></p>
-    <button id="retryScanner" type="button" class="scan-retry hidden">Reintentar cámara</button><div class="scan-manual"><input type="text" id="manualNumber" inputmode="url" autocomplete="off" placeholder="Número (1–150) o enlace QR" aria-label="Número de carta o enlace QR"/><button type="button" id="manualOpen">Abrir</button></div>
-    <p class="scan-note">También puedes pegar el enlace que contiene el QR. La cámara solo se activa al pulsar Escanear. Necesitas HTTPS, Safari o un navegador compatible y permiso para usar la cámara. Si el lector no puede iniciarse, selecciona el número de la carta.</p>
+    <button id="retryScanner" type="button" class="scan-retry hidden">Reintentar cámara</button><div class="scan-manual hidden"><input type="text" id="manualNumber" inputmode="url" autocomplete="off" placeholder="Número (1–150) o enlace QR" aria-label="Número de carta o enlace QR"/><button type="button" id="manualOpen">Abrir</button></div>
+    <p class="scan-note hidden">También puedes pegar el enlace que contiene el QR. La cámara solo se activa al pulsar Escanear. Necesitas HTTPS, Safari o un navegador compatible y permiso para usar la cámara. Si el lector no puede iniciarse, selecciona el número de la carta.</p>
   </div>
 </div>
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script><script>
@@ -416,8 +450,8 @@ $('closeScanner').addEventListener('click',closeScanner);
 $('scannerModal').addEventListener('click',e=>{if(e.target===$('scannerModal'))closeScanner()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('scannerModal').classList.contains('hidden'))closeScanner()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('scannerModal').classList.contains('hidden'))closeScanner()});
-$('manualOpen').addEventListener('click',()=>{const value=$('manualNumber').value.trim();const n=/^\d{1,3}$/.test(value)?Number(value):cardFromQR(value);if(!Number.isInteger(n)||n<1||n>tracks.length){scanMessage('Introduce un número del 1 al 150 o un enlace QR de GLEESTER.',true);return}stopCamera();$('scannerModal').classList.add('hidden');showGame();choose(n)});
-$('manualNumber').addEventListener('keydown',e=>{if(e.key==='Enter')$('manualOpen').click()});
+$('manualOpen')?.addEventListener('click',()=>{const value=$('manualNumber')?.value?.trim()||'';const n=/^\d{1,3}$/.test(value)?Number(value):cardFromQR(value);if(!Number.isInteger(n)||n<1||n>tracks.length){scanMessage('Introduce un número del 1 al 150 o un enlace QR de GLEESTER.',true);return}stopCamera();$('scannerModal').classList.add('hidden');showGame();choose(n)});
+$('manualNumber')?.addEventListener('keydown',e=>{if(e.key==='Enter')$('manualOpen')?.click()});
 
 // Interfaz inmersiva: el JS anterior sigue gestionando los QRs, metadatos y Supabase.
 // Se reutilizan sus botones y nodos sin duplicar la lógica de reproducción.
@@ -464,15 +498,16 @@ syncCardUI();
 // Selector coherente entre pantalla inicial y carta. Se conserva durante la sesión.
 const preferredMode=(()=>{try{return sessionStorage.getItem('gleester-mode')}catch{return null}})();
 function rememberMode(){try{sessionStorage.setItem('gleester-mode',mode)}catch{} }
-function syncHomeModes(){for(const [el,key] of [['homeOriginal','original'],['homeGlee','glee']]){const btn=$(el);btn.classList.toggle('selected',mode===key);btn.setAttribute('aria-pressed',String(mode===key))}}
+function syncHomeModes(){for(const [el,key] of [['homeOriginal','original'],['homeGlee','glee']]){const btn=$(el);if(!btn)continue;btn.classList.toggle('selected',mode===key);btn.setAttribute('aria-pressed',String(mode===key))}}
 function setPlayerMode(next){if(mode===next){syncHomeModes();return}$(next==='original'?'orig':'glee').click();rememberMode();syncCardUI();syncHomeModes()}
-$('homeOriginal').addEventListener('click',()=>setPlayerMode('original'));
-$('homeGlee').addEventListener('click',()=>setPlayerMode('glee'));
+$('homeOriginal')?.addEventListener('click',()=>setPlayerMode('original'));
+$('homeGlee')?.addEventListener('click',()=>setPlayerMode('glee'));
 $('cardOriginal').addEventListener('click',()=>{rememberMode();syncHomeModes()});
 $('cardGlee').addEventListener('click',()=>{rememberMode();syncHomeModes()});
 if(preferredMode==='glee'||preferredMode==='original')setPlayerMode(preferredMode);syncHomeModes();
 function goToStart(){localAudio.pause();stopCamera();$('intro').classList.remove('hidden');$('cardScreen').classList.add('hidden');$('cardScreen').setAttribute('aria-hidden','true');document.body.classList.remove('playing-card');}
 $('cardHome').addEventListener('click',goToStart);
+$('cardAnswer').addEventListener('click',()=>{if(visible){$('reveal').click();syncCardUI()}});
 
 function openRules(){const r=$('rulesModal');r.classList.remove('hidden');r.setAttribute('aria-hidden','false');$('closeRules').focus()}
 function closeRules(){const r=$('rulesModal');r.classList.add('hidden');r.setAttribute('aria-hidden','true');}
