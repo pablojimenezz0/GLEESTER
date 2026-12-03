@@ -407,6 +407,99 @@ button{touch-action:manipulation}
  .card-screen .card-answer .revealed[data-season]{animation:none!important}
 }
 
+
+/* GLEESTER 2.4: zonas independientes; la espiral nunca invade los controles. */
+.card-screen{
+ display:grid!important;
+ grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+ justify-items:center!important;
+ align-items:stretch!important;
+ align-content:stretch!important;
+ justify-content:initial!important;
+ row-gap:clamp(12px,2.1dvh,22px)!important;
+ padding:calc(env(safe-area-inset-top) + 18px) clamp(14px,4vw,22px) calc(env(safe-area-inset-bottom) + 15px)!important;
+}
+.card-screen .card-topbar{grid-row:1;width:min(100%,520px)!important;min-height:44px;align-self:center}
+.card-screen .mode-switch{grid-row:2;width:min(100%,520px)!important;margin:0!important;align-self:center;z-index:10!important}
+.card-screen .card-stage{
+ grid-row:3!important;
+ position:relative!important;
+ inset:auto!important;
+ width:min(100%,520px)!important;
+ height:100%!important;
+ max-width:520px!important;
+ min-height:0!important;
+ margin:0 auto!important;
+ padding:0!important;
+ display:grid!important;
+ place-items:center!important;
+ z-index:2!important;
+ overflow:hidden!important;
+}
+.card-screen .card-flip-frame,.card-screen .card-flip-inner{
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ display:grid!important;
+ place-items:center!important;
+ min-height:0!important;
+ transform:none!important;
+ pointer-events:none;
+}
+.card-screen .spin-ring{
+ position:absolute!important;
+ left:50%!important;
+ top:50%!important;
+ width:min(80vw,100%,40dvh,370px)!important;
+ max-height:100%!important;
+ transform:translate(-50%,-50%)!important;
+ margin:0!important;
+ pointer-events:auto;
+}
+.card-screen .card-actions{
+ grid-row:4!important;
+ width:min(100%,520px)!important;
+ margin:0 auto!important;
+ align-self:end!important;
+ display:flex!important;
+ flex-direction:column!important;
+ gap:clamp(10px,1.4dvh,16px)!important;
+ z-index:5!important;
+}
+.card-screen .card-actions button{min-height:clamp(48px,6.8dvh,62px)!important}
+.card-screen .card-audio-status{grid-row:5;align-self:center;margin:0 auto;min-height:1.35em}
+.card-screen .card-audio-retry{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 10px);left:50%;transform:translateX(-50%);z-index:9}
+/* En solución la modalidad permanece visible y se puede alternar sin ocultar la carta. */
+.card-screen.is-revealed .mode-switch{
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;z-index:15!important;
+}
+.card-screen.is-revealed .card-stage{grid-row:3!important;position:relative!important;z-index:4!important;overflow:visible!important}
+.card-screen .card-answer{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ display:none!important;align-items:center!important;justify-content:center!important;
+ padding:0!important;z-index:8!important;
+ pointer-events:none!important;
+}
+.card-screen.is-revealed .card-answer{display:flex!important;pointer-events:auto!important}
+.card-screen .card-answer .revealed[data-season]{
+ width:min(84vw,100%,42dvh,410px)!important;
+ max-width:100%!important;
+ max-height:100%!important;
+ aspect-ratio:1/1!important;
+ margin:auto!important;
+}
+.card-screen.is-revealed .card-actions,.card-screen.is-revealed .card-audio-status{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.card-screen.is-revealed .card-topbar{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media (max-height:740px){
+ .card-screen{row-gap:clamp(6px,1.4dvh,14px)!important;padding-top:calc(env(safe-area-inset-top) + 8px)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 9px)!important}
+ .card-screen .mode-switch{min-height:45px!important}
+ .card-screen .card-actions button{min-height:45px!important}
+ .card-screen .spin-ring{width:min(72vw,100%,36dvh,320px)!important}
+ .card-screen .card-answer .revealed[data-season]{width:min(80vw,100%,39dvh,345px)!important}
+}
+@media (prefers-reduced-motion:reduce){.card-answer .revealed[data-season]{animation:none!important}}
 </style><link rel="icon" type="image/png" href="favicon.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="manifest" href="manifest.webmanifest"></head><body><section id="intro" class="intro" aria-label="Inicio GLEESTER">
   <div class="intro-art" role="img" aria-label="Logotipo GLEESTER, espiral y mano formando la L"><img class="intro-spiral" src="gleester-espiral.png?v=4" alt="" aria-hidden="true"><img class="intro-wordmark" src="gleester-letras.png?v=4" alt="" aria-hidden="true"></div>
   <p class="intro-kicker">EL JUEGO MUSICAL DE GLEE</p>
@@ -593,8 +686,8 @@ function updateCardPlayback(){
  const originalStatus=$('localStatus').textContent;
  $('cardStatus').textContent=originalStatus.replace(/Archivo|archivo/g,'Audio');$('retryAudio').classList.toggle('hidden',!(/no se|error|revisa|sin conexión|todavía no tiene/i.test(originalStatus))); 
 }
-$('cardOriginal').addEventListener('click',()=>{$('orig').click();syncCardUI()});
-$('cardGlee').addEventListener('click',()=>{$('glee').click();syncCardUI()});
+$('cardOriginal').addEventListener('click',()=>setPlayerMode('original'));
+$('cardGlee').addEventListener('click',()=>setPlayerMode('glee'));
 $('cardReveal').addEventListener('click',()=>{$('reveal').click();syncCardUI()});
 $('cardPlay').addEventListener('click',()=>{$('localPlay').click();updateCardPlayback()});
 $('retryAudio').addEventListener('click',()=>{loadRemoteAudio()});
@@ -616,7 +709,7 @@ syncCardUI();
 const preferredMode=(()=>{try{return sessionStorage.getItem('gleester-mode')}catch{return null}})();
 function rememberMode(){try{sessionStorage.setItem('gleester-mode',mode)}catch{} }
 function syncHomeModes(){for(const [el,key] of [['homeOriginal','original'],['homeGlee','glee']]){const btn=$(el);if(!btn)continue;btn.classList.toggle('selected',mode===key);btn.setAttribute('aria-pressed',String(mode===key))}}
-function setPlayerMode(next){if(mode===next){syncHomeModes();return}$(next==='original'?'orig':'glee').click();rememberMode();syncCardUI();syncHomeModes()}
+function setPlayerMode(next){if(next!== 'original' && next!== 'glee')return;if(mode!==next){mode=next;render();}rememberMode();syncCardUI();syncHomeModes()}
 $('homeOriginal')?.addEventListener('click',()=>setPlayerMode('original'));
 $('homeGlee')?.addEventListener('click',()=>setPlayerMode('glee'));
 $('cardOriginal').addEventListener('click',()=>{rememberMode();syncHomeModes()});
