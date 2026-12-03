@@ -76,6 +76,84 @@ body.playing-card main{display:none!important}
 .revealed[data-season="6"],.card-answer .revealed[data-season="6"]{background:linear-gradient(180deg,#5BB9EE 0%,#267FC4 100%);color:#17233e}
 /* Mantener buena legibilidad de la explicación en todos los colores. */
 .revealed[data-season] .explain{color:#39455e}
+
+/* Cartas de respuesta: geometría cuadrada y jerarquía fiel al reverso impreso.
+   No se modifica la capa de audio, ni la identidad de las 150 cartas. */
+.revealed[data-season]{
+  box-sizing:border-box;
+  aspect-ratio:1 / 1;
+  width:min(100%,460px);
+  border-radius:11px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(7px,1.9dvh,15px);
+  padding:clamp(15px,3vw,26px);
+  text-align:center;
+  color:#071531;
+  box-shadow:0 12px 30px #03081733;
+}
+.revealed[data-season] .smallhead{
+  font-size:clamp(11px,2.7vw,15px);
+  font-weight:900;
+  letter-spacing:1.9px;
+  text-transform:uppercase;
+  line-height:1.3;
+  margin:0;
+}
+.revealed[data-season] .year{
+  font-size:clamp(36px,10.5vw,67px);
+  font-weight:950;
+  letter-spacing:-1.6px;
+  line-height:1.12;
+  margin:clamp(3px,1vh,9px) 0 0;
+  overflow-wrap:normal;
+}
+.revealed[data-season] .name{
+  font-size:clamp(14px,3.8vw,20px);
+  font-weight:600;
+  line-height:1.25;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+.revealed[data-season] .tracktitle{
+  font-size:clamp(14px,4.2vw,22px);
+  font-weight:850;
+  line-height:1.25;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+.revealed[data-season] .explain{
+  font-size:clamp(11px,2.8vw,14px);
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:.2px;
+  margin:1px 0 0;
+  color:#17233e;
+}
+.revealed[data-season] .explain:empty{display:none}
+/* Pantalla inmersiva usada al leer los QR. */
+.card-answer .revealed[data-season]{
+  width:min(100%,440px,51dvh);
+  max-width:100%;
+  max-height:100%;
+  aspect-ratio:1;
+  padding:clamp(12px,2.6dvh,24px);
+  gap:clamp(5px,1.5dvh,13px);
+  overflow:auto;
+  border-radius:11px;
+}
+.card-answer .revealed[data-season] .year{font-size:clamp(31px,8.5vw,61px)}
+.card-answer .revealed[data-season] .name{font-size:clamp(12px,3.6vw,19px)}
+.card-answer .revealed[data-season] .tracktitle{font-size:clamp(13px,3.7vw,21px)}
+.card-answer .revealed[data-season] .explain{font-size:clamp(11px,2.7vw,14px)}
+@media (max-height:650px){
+ .card-answer .revealed[data-season]{width:min(100%,420px,46dvh);gap:4px;padding:10px}
+ .card-answer .revealed[data-season] .year{font-size:clamp(27px,7vw,48px);margin:0}
+ .card-answer .revealed[data-season] .smallhead{font-size:11px}
+ .card-answer .revealed[data-season] .name,.card-answer .revealed[data-season] .tracktitle{font-size:clamp(11px,2.9vw,16px)}
+}
 </style><link rel="icon" type="image/png" href="favicon.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="manifest" href="manifest.webmanifest"></head><body><section id="intro" class="intro" aria-label="GLEESTER inicio"><div class="intro-art" role="img" aria-label="GLEESTER, logotipo amarillo con una mano y espiral multicolor"><img class="intro-spiral" src="gleester-espiral.png?v=4" alt="" aria-hidden="true"><img class="intro-wordmark" src="gleester-letras.png?v=4" alt="" aria-hidden="true"></div><button type="button" id="startGame">JUGAR</button><p>Escanea el código QR de una carta para escuchar su canción misteriosa.</p><a class="adminlink" href="admin.html">Administrar audios</a></section><section id="cardScreen" class="card-screen hidden" aria-label="Carta GLEESTER" aria-hidden="true">
  <div class="mode-switch" role="group" aria-label="Modalidad de juego">
   <button id="cardOriginal" class="selected" type="button" aria-pressed="true">ORIGINAL HITS</button>
@@ -88,7 +166,7 @@ body.playing-card main{display:none!important}
  <div class="card-actions"><button id="cardReveal" class="card-reveal" type="button">REVELAR RESPUESTA</button>
  <button id="cardScanAgain" class="card-next-scan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3"/></svg>SEGUIR ESCANEANDO</button></div>
  <p id="cardStatus" class="card-audio-status" role="status" aria-live="polite"></p>
-</section><main><button id="backHome" type="button">← Inicio</button><header class="top"><div class="logo">gleester ♪</div><div class="pill">CATÁLOGO · 150 CARTAS</div></header><p class="lede">Dos cronologías. Una misma interpretación de Glee. Escanea una carta, escucha su audio sin pistas y sitúala en tu línea temporal.</p><button id="scanCard" type="button" class="scanbtn"><span class="scanicon" aria-hidden="true">▣</span> Escanear carta con la cámara</button><p class="label">Modalidad</p><div class="seg" role="group" aria-label="Modalidad"><button id="orig" class="active" type="button">Original Hits</button><button id="glee" type="button">Glee Expert</button></div><section class="game" aria-label="Carta actual"><div class="topline"><div class="numb" id="num">CARTA 01</div><div class="caption">SIN PISTAS · HASTA REVELAR</div></div><div class="disc" aria-hidden="true">♫</div><h1 class="mystery">Canción misteriosa</h1><p class="sub">Escucha la canción de Glee Cast y sitúa esta carta en tu línea temporal física.</p><div id="localAudioBox" class="localbox"><p class="label" id="audioLabel">CANCIÓN MISTERIOSA · CARTA 01</p><p class="localdesc">El audio se asocia a esta carta desde el panel de administración. No se muestran títulos ni intérpretes.</p><div id="localControls" class="localplayer hidden"><button type="button" class="localplay" id="localPlay" aria-label="Reproducir muestra">▶</button><input id="localSeek" class="localrange" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso de la canción"><span class="localtime" id="localTime">0:00 / --:--</span></div><p id="localStatus" class="localstatus" aria-live="polite">Preparando audio…</p><audio id="localAudio" preload="metadata" playsinline></audio></div><div id="answer" class="revealed hidden" aria-live="polite"><div class="smallhead" id="answerTag">ORIGINAL HITS</div><div class="year" id="answerYear">1981</div><div class="name" id="answerArtist">Journey</div><div class="tracktitle" id="answerTitle">Don't Stop Believin'</div><div class="explain" id="answerExtra"></div></div><div class="controls"><button id="reveal" type="button" class="mainbtn">Revelar respuesta</button><div class="row" style="margin-top:10px"><button id="next" type="button" class="ghost">Otra carta al azar</button><button id="copy" type="button" class="ghost">Copiar enlace de carta</button></div><p id="copyStatus" class="status" aria-live="polite"></p></div></section><section style="margin-top:27px"><p class="label">Seleccionar una carta de prueba</p><div class="cards" id="cards"></div><select class="picker" id="select" aria-label="Elegir carta" ><option value="1">Carta 01</option></select></section><div class="foot"><strong>Sobre los QR definitivos.</strong> Cada QR abre GLEESTER con <code>?card=N</code>. Ya puedes utilizar los códigos de prueba con <code>gleester.vercel.app</code>. Al escanear, se prepara el audio asociado a la carta en la biblioteca de Supabase. Si todavía no hay audio cargado, se mostrará un aviso.<p><strong>Datos:</strong> prototipo basado en el catálogo de GLEESTER. Las fechas, intérpretes y atribuciones originales son provisionales hasta su verificación individual.</p></div></main>
+</section><main><button id="backHome" type="button">← Inicio</button><header class="top"><div class="logo">gleester ♪</div><div class="pill">CATÁLOGO · 150 CARTAS</div></header><p class="lede">Dos cronologías. Una misma interpretación de Glee. Escanea una carta, escucha su audio sin pistas y sitúala en tu línea temporal.</p><button id="scanCard" type="button" class="scanbtn"><span class="scanicon" aria-hidden="true">▣</span> Escanear carta con la cámara</button><p class="label">Modalidad</p><div class="seg" role="group" aria-label="Modalidad"><button id="orig" class="active" type="button">Original Hits</button><button id="glee" type="button">Glee Expert</button></div><section class="game" aria-label="Carta actual"><div class="topline"><div class="numb" id="num">CARTA 01</div><div class="caption">SIN PISTAS · HASTA REVELAR</div></div><div class="disc" aria-hidden="true">♫</div><h1 class="mystery">Canción misteriosa</h1><p class="sub">Escucha la canción de Glee Cast y sitúa esta carta en tu línea temporal física.</p><div id="localAudioBox" class="localbox"><p class="label" id="audioLabel">CANCIÓN MISTERIOSA · CARTA 01</p><p class="localdesc">El audio se asocia a esta carta desde el panel de administración. No se muestran títulos ni intérpretes.</p><div id="localControls" class="localplayer hidden"><button type="button" class="localplay" id="localPlay" aria-label="Reproducir muestra">▶</button><input id="localSeek" class="localrange" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso de la canción"><span class="localtime" id="localTime">0:00 / --:--</span></div><p id="localStatus" class="localstatus" aria-live="polite">Preparando audio…</p><audio id="localAudio" preload="metadata" playsinline></audio></div><div id="answer" class="revealed hidden" aria-live="polite"><div class="smallhead" id="answerTag">ORIGINAL HITS</div><div class="year" id="answerYear">1981</div><div class="name" id="answerArtist">Journey</div><div class="tracktitle" id="answerTitle">Don't Stop Believin'</div><div class="explain" id="answerExtra"></div></div><div class="controls"><button id="reveal" type="button" class="mainbtn">Revelar respuesta</button><div class="row" style="margin-top:10px"><button id="next" type="button" class="ghost">Otra carta al azar</button><button id="copy" type="button" class="ghost">Copiar enlace de carta</button></div><p id="copyStatus" class="status" aria-live="polite"></p></div></section><section style="margin-top:27px"><p class="label">Seleccionar una carta de prueba</p><div class="cards" id="cards"></div><select class="picker" id="select" aria-label="Elegir carta" ><option value="1">Carta 01</option></select></section><div class="foot"><strong>Sobre los QR definitivos.</strong> Cada QR abre GLEESTER con <code>?card=N</code>. Ya puedes utilizar los códigos de prueba con <code>gleester.vercel.app</code>. Al escanear, se prepara el audio asociado a la carta en la biblioteca de Supabase. Si todavía no hay audio cargado, se mostrará un aviso.<p><strong>Datos:</strong> prototipo basado en el catálogo de GLEESTER. Las respuestas corresponden al catálogo definitivo de GLEESTER.</p></div></main>
 <div id="scannerModal" class="scanner-modal hidden" role="dialog" aria-modal="true" aria-label="Escanear código QR">
   <div class="scanner-dialog">
     <div class="scanhead"><strong>Escanear carta GLEESTER</strong><button class="closecam" id="closeScanner" type="button">Cerrar ✕</button></div>
@@ -118,7 +196,7 @@ function updateEmbed(track){
   frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
   slot.append(frame);slot.dataset.track=track.spotify;
 }
-function render(){const t=tracks[id-1];$('answer').dataset.season=String(t.season);$('localAudioBox').classList.remove('hidden');text('audioLabel','CANCIÓN MISTERIOSA · CARTA '+String(id).padStart(2,'0')); text('num','CARTA '+String(id).padStart(2,'0'));$('orig').classList.toggle('active',mode==='original');$('glee').classList.toggle('active',mode==='glee');$('answer').classList.toggle('hidden',!visible);text('reveal',visible?'Ocultar respuesta':'Revelar respuesta'); text('answerTag',mode==='original'?'ORIGINAL HITS':'GLEE EXPERT'); text('answerYear',mode==='original'?String(t.year):'TEMPORADA '+t.season);text('answerArtist',mode==='original'?t.original:t.glee);text('answerTitle',t.title);text('answerExtra',mode==='original'?'Año de publicación original · Provisional':'EP '+String(t.episode).padStart(2,'0')+' · '+t.epTitle+' · Provisional');$('select').value=String(id);document.querySelectorAll('.mini').forEach(b=>{b.classList.toggle('selected',Number(b.dataset.id)===id);b.setAttribute('aria-pressed',String(Number(b.dataset.id)===id))});text('copyStatus','')}
+function render(){const t=tracks[id-1];$('answer').dataset.season=String(t.season);$('localAudioBox').classList.remove('hidden');text('audioLabel','CANCIÓN MISTERIOSA · CARTA '+String(id).padStart(2,'0')); text('num','CARTA '+String(id).padStart(2,'0'));$('orig').classList.toggle('active',mode==='original');$('glee').classList.toggle('active',mode==='glee');$('answer').classList.toggle('hidden',!visible);text('reveal',visible?'Ocultar respuesta':'Revelar respuesta'); text('answerTag',mode==='original'?'ORIGINAL HITS':'GLEE EXPERT'); text('answerYear',mode==='original'?String(t.year):'TEMPORADA '+t.season);text('answerArtist',mode==='original'?t.original:t.glee);text('answerTitle',t.title);text('answerExtra',mode==='original'?'':'EP '+String(t.episode).padStart(2,'0')+' · '+t.epTitle);$('select').value=String(id);document.querySelectorAll('.mini').forEach(b=>{b.classList.toggle('selected',Number(b.dataset.id)===id);b.setAttribute('aria-pressed',String(Number(b.dataset.id)===id))});text('copyStatus','')}
 function choose(n){if(n<1||n>tracks.length)return; $('localAudio').pause();id=n;visible=false;const u=new URL(location.href);u.searchParams.set('card',String(id));history.replaceState({},'',u.pathname+u.search+u.hash);render();loadRemoteAudio()}
 $('orig').onclick=()=>{mode='original';visible=false;render()};$('glee').onclick=()=>{mode='glee';visible=false;render()};$('reveal').onclick=()=>{visible=!visible;render()};$('next').onclick=()=>{let n=id;while(n===id)n=1+Math.floor(Math.random()*tracks.length);choose(n)};$('select').onchange=e=>choose(Number(e.target.value));
 $('copy').onclick=async()=>{const u=new URL(location.href);u.searchParams.set('card',String(id));try{await navigator.clipboard.writeText(u.href);text('copyStatus','Enlace copiado. Al abrirlo, la canción permanecerá oculta.')}catch(e){text('copyStatus','Copia este enlace desde la barra del navegador: '+u.href)}};
