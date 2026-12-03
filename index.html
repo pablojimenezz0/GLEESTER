@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06112f"><title>GLEESTER · Juego musical</title><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#06112f"><title>GLEESTER · Juego musical</title><style>
 :root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f7f4ea;background:#0e1833}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#06112f}button,a,select{font:inherit}button{cursor:pointer}main{max-width:610px;margin:auto;padding:25px 20px 80px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{color:#ffdb66;font-weight:900;font-style:italic;letter-spacing:-2px;font-size:clamp(32px,8vw,45px)}.pill{font-size:11px;border:1px solid #8692b0;border-radius:50px;padding:7px 10px;color:#d1d8ed;white-space:nowrap}.lede{font-size:15px;color:#bfc8de;margin:4px 0 25px;line-height:1.6}.label{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:#bfcbdf;font-weight:800;margin:0 0 10px}.seg{display:flex;gap:4px;background:#273453;border:1px solid #405276;border-radius:13px;padding:4px}.seg button{border:0;border-radius:9px;padding:12px 9px;flex:1;background:transparent;color:#bcc8e2;font-weight:750;font-size:13px}.seg button.active{background:#ffcf71;color:#18203d}.game{margin-top:20px;position:relative;background:#172345;border:1px solid #3e5279;border-radius:22px;padding:23px 20px;box-shadow:0 18px 50px #050c24a8;overflow:hidden}.game:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;border:24px solid #d748921c;top:-150px;right:-90px;pointer-events:none}.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:21px;position:relative}.numb{background:#273a60;color:#ffdc87;border:1px solid #536788;padding:5px 11px;border-radius:8px;font-size:12px;font-weight:850}.caption{font-size:11px;color:#aebbd4;letter-spacing:.7px}.disc{margin:auto;width:140px;height:140px;border-radius:100%;border:17px solid #e654ad;box-shadow:0 0 0 14px #21bed3,0 0 0 26px #efbd4b,0 0 0 37px #e45d80;display:flex;align-items:center;justify-content:center;background:#102048;color:#f8e1a2;font-size:55px;position:relative;margin-top:50px;margin-bottom:55px}.mystery{text-align:center;font-size:27px;font-weight:800;letter-spacing:-.7px;margin:0}.sub{text-align:center;color:#c8d0df;font-size:14px;line-height:1.5;max-width:390px;margin:10px auto 23px}.mainbtn{width:100%;border:0;border-radius:12px;background:#f5d276;color:#191e32;font-weight:850;padding:15px 16px;display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none}.mainbtn:hover{background:#ffe29d}.ghost{border:1px solid #6f7f9e;border-radius:12px;background:transparent;color:#f0f4fb;padding:13px 15px;font-weight:700}.row{display:flex;gap:9px}.row>*{flex:1}.note{font-size:12px;line-height:1.65;color:#9aaecf;margin:13px 0 0}.revealed{margin-top:18px;background:#f4d77b;color:#13203c;border-radius:13px;padding:22px 16px;text-align:center}.revealed .year{font-size:clamp(43px,11vw,63px);letter-spacing:-2px;font-weight:900;line-height:1.06;margin:6px 0}.revealed .smallhead{text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:800}.revealed .name{font-size:19px;font-weight:800;margin:7px 0}.revealed .explain{font-size:13px;color:#3b4961;margin-top:8px}.tracktitle{font-size:16px;font-weight:800}.controls{margin-top:20px}.picker{background:#1d2c4e;color:#f5f5fc;border:1px solid #5b7094;width:100%;padding:12px;border-radius:10px;margin-top:10px}.foot{margin-top:27px;border-top:1px solid #3a4969;padding-top:20px;color:#aebbd1;line-height:1.65;font-size:12px}.status{margin:10px 0;font-size:12px;color:#d2e7bd}.hidden{display:none!important}.link{color:#f4d88c}.red{color:#f6a2b5}.meta{font-size:11px;color:#dde5ee}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:11px 0 3px}.mini{border:1px solid #647397;border-radius:8px;min-height:43px;background:#24385b;color:#eef1f6;font-weight:800}.mini.selected{background:#eecb79;color:#1b2544;border-color:#eecb79}.mini:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-width:390px){main{padding:19px 14px 60px}.game{padding:19px 14px}.seg button{font-size:12px}}
 
 .scanbtn{width:100%;margin:16px 0 0;background:#ffcf71;color:#18203d;border:0;border-radius:12px;padding:15px 16px;font-weight:850;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
@@ -170,19 +170,130 @@ body{overflow-x:hidden}
 @media (max-width:380px){.card-actions button{font-size:clamp(14px,4vw,19px)}.card-answer .revealed[data-season]{padding:10px;gap:clamp(3px,.8dvh,8px)}.card-answer .revealed[data-season] .year{font-size:clamp(26px,8vw,48px)}.card-answer .revealed[data-season] .tracktitle{font-size:clamp(12px,3.8vw,17px)}}
 @media (max-height:660px){.card-screen{gap:5px}.card-stage{flex:1;min-height:0}.card-actions{gap:6px}.card-actions button{min-height:42px;padding:8px}.card-answer .revealed[data-season]{width:min(100%,400px,44dvh);gap:3px;padding:9px}.card-answer .revealed[data-season] .year{font-size:clamp(26px,7vw,44px)}}
 @media (prefers-reduced-motion:reduce){.intro-spiral{animation:none!important}}
-</style><link rel="icon" type="image/png" href="favicon.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="manifest" href="manifest.webmanifest"></head><body><section id="intro" class="intro" aria-label="GLEESTER inicio"><div class="intro-art" role="img" aria-label="GLEESTER, logotipo amarillo con una mano y espiral multicolor"><img class="intro-spiral" src="gleester-espiral.png?v=4" alt="" aria-hidden="true"><img class="intro-wordmark" src="gleester-letras.png?v=4" alt="" aria-hidden="true"></div><button type="button" id="startGame">JUGAR</button><p>Escanea el código QR de una carta para escuchar su canción misteriosa.</p></section><section id="cardScreen" class="card-screen hidden" aria-label="Carta GLEESTER" aria-hidden="true">
+
+/* GLEESTER 2.0: inicio, modalidades, reglas y cartas reveladas */
+.intro{justify-content:flex-start;overflow-y:auto;gap:4px;padding:max(18px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom))}
+.intro-art{width:min(64vw,245px,31dvh);min-height:145px;margin:3px auto 0}
+.intro-kicker{font-size:11px!important;letter-spacing:2px;font-weight:800;color:#d7c1eb!important;margin:0 auto 13px!important}
+.home-panel{width:min(100%,480px);background:#142444;border:1px solid #405677;border-radius:22px;padding:17px 15px 19px;box-shadow:0 12px 40px #0208147a}
+.home-panel h1{font-size:17px;margin:0 0 12px;color:#fff4d8;text-align:left}
+.home-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.intro .home-mode{width:auto;min-width:0;background:#203658;color:#eaf1ff;border:2px solid #41567b;border-radius:15px;box-shadow:none;padding:13px 10px 15px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:150px;transition:background .22s,border-color .22s,transform .22s;text-align:center}
+.intro .home-mode strong{font-size:12px;letter-spacing:.25px;line-height:1.2}.intro .home-mode small{color:#c4cfe4;font-size:11px;font-weight:500;line-height:1.4}
+.intro .home-mode.selected{background:#374360;border-color:#ffe083;transform:translateY(-1px)}.intro .home-mode.selected strong{color:#ffe18b}
+.home-mode-symbol{display:grid;place-items:center;width:45px;height:45px;border-radius:50%;background:#102448;color:#ffdd79;font-size:27px}
+.intro .home-scan{font-size:16px;width:100%;padding:16px 13px;border-radius:13px;box-shadow:none;margin:0 0 8px;display:flex;gap:12px;align-items:center;justify-content:center}
+.intro .home-rules{font-size:14px;color:#f4e3ba;background:transparent;border:1px solid #6d819e;border-radius:12px;width:100%;padding:13px;box-shadow:none}
+.home-hint{margin:12px auto 0!important;line-height:1.4!important;color:#b9c9df!important;font-size:11px!important}
+.card-topbar{width:min(100%,520px);display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;min-height:38px;gap:10px}
+.card-icon{border:1px solid #5b6d91;background:#172746;color:#e7edfc;border-radius:11px;min-width:42px;min-height:40px;font-size:19px;font-weight:900}
+.card-number{font-size:12px;letter-spacing:1.6px;font-weight:900;color:#ffda8b}
+.mode-symbol{font-size:17px;vertical-align:-1px;margin-right:5px}
+.mode-switch{border-color:#5a7095;min-height:51px;transition:border-color .25s,background .25s}
+.mode-switch:has(#cardOriginal.selected){border-color:#ffdc76}
+.mode-switch:has(#cardGlee.selected){border-color:#e4b7ed}
+.mode-switch #cardOriginal.selected{background:#ffe081}.mode-switch #cardGlee.selected{background:#ebc0ed}
+.card-flip-frame{width:min(100%,540px);height:100%;min-height:0;display:grid;place-items:center;perspective:1300px;position:relative}
+.card-flip-inner{width:100%;height:100%;display:grid;place-items:center;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.card-screen.is-revealed .card-flip-inner{transform:rotateY(180deg)}
+.spin-ring,.card-answer{backface-visibility:hidden;-webkit-backface-visibility:hidden;grid-area:1/1;position:relative}
+.spin-ring{inset:auto;transform:none!important;opacity:1!important;transition:none;width:min(94vw,100%,53dvh)}
+.card-answer{display:flex!important;position:absolute;inset:0;transform:rotateY(180deg);align-items:center;justify-content:center;pointer-events:none;visibility:hidden}
+.card-screen.is-revealed .card-answer{visibility:visible;pointer-events:auto}
+.card-screen.is-revealed .spin-ring{pointer-events:none}
+.card-answer .revealed[data-season]{width:min(100%,440px,51dvh);aspect-ratio:1}
+.rules-modal{position:fixed;inset:0;z-index:1400;background:#020815d9;display:flex;justify-content:center;align-items:center;padding:clamp(8px,2vw,20px)}
+.rules-dialog{background:#f8f6f7;color:#152541;width:min(100%,650px);max-height:min(90dvh,900px);display:flex;flex-direction:column;border-radius:19px;overflow:hidden;box-shadow:0 25px 85px #0009}
+.rules-head{padding:18px 22px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:15px;background:#172849;color:#fff}
+.rules-head h2{margin:3px 0 0;font-size:24px}.rules-eyebrow{font-size:10px;letter-spacing:1.8px;color:#ffd880;font-weight:900}
+.rules-close{border:1px solid #7d93ad;border-radius:11px;background:#283f60;color:white;padding:10px 14px;font-size:17px}
+.rules-content{padding:18px 22px 26px;overflow-y:auto;overscroll-behavior:contain;line-height:1.55;font-size:14px}
+.rules-block{margin:0 0 16px;background:#fff;border:1px solid #d5dfeb;border-radius:13px;padding:13px 15px}
+.rules-block:nth-of-type(even){background:#f5f8fc}.rules-block h3{margin:0 0 7px;font-size:16px;color:#182b4f}
+.rules-block p{margin:6px 0}.rules-block li{margin:5px 0}.rules-block ol,.rules-block ul{padding-left:21px;margin:7px 0 0}
+.rules-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rules-modes article{border-radius:11px;padding:11px;background:#fff1ce;border:1px solid #f1d996}.rules-modes article+article{background:#f4e6f4;border-color:#dfbcdc}.rules-modes p{font-size:12px}
+.rules-quote{text-align:center;background:#fbe2ee;border-radius:12px;color:#672547;padding:12px;font-style:italic;font-weight:650}
+.rules-disclaimer{font-size:11px;color:#5a667a;margin:15px 0 0}
+@media (max-width:390px){.intro-art{width:min(59vw,180px,26dvh);min-height:124px}.home-panel{padding:12px}.intro .home-mode{min-height:123px;padding:9px 5px}.intro .home-mode small{font-size:10px}.mode-switch button{font-size:11px}.mode-symbol{font-size:13px;margin-right:2px}.rules-content{padding:12px}.rules-modes{grid-template-columns:1fr}}
+@media(max-height:700px){.intro{gap:0}.intro-art{width:min(45vw,160px,24dvh);min-height:105px}.intro-kicker{margin:0 auto 7px!important}.home-panel{padding:12px}.intro .home-mode{min-height:100px;padding:8px 6px;gap:3px}.home-mode-symbol{width:33px;height:33px;font-size:19px}.home-hint{display:none}.card-topbar{min-height:32px}.card-icon{min-height:31px;min-width:37px}.card-screen{gap:5px}}
+@media(prefers-reduced-motion:reduce){.card-flip-inner{transition:none!important}.intro .home-mode{transition:none!important}}
+
+/* GLEESTER 2.1: el inicio y la carta ocupan una sola pantalla, sin zoom accidental. */
+html{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+button{touch-action:manipulation}
+.intro{height:100%;height:100dvh;min-height:0;max-height:100dvh;overflow:hidden!important;overscroll-behavior:none;justify-content:center;gap:clamp(2px,1.3dvh,12px);padding:max(9px,env(safe-area-inset-top)) 12px max(9px,env(safe-area-inset-bottom))}
+.intro-art{width:min(69vw,250px,28dvh);min-height:0!important;aspect-ratio:1/1;flex:0 1 auto;margin:0 auto}
+.intro-kicker{flex:0 0 auto;margin:0 auto clamp(1px,1dvh,8px)!important}
+.home-panel{flex:0 1 auto;min-height:0;padding:clamp(9px,1.9dvh,17px) 13px;border-radius:20px}
+.home-panel h1{font-size:clamp(13px,3.8vw,17px);margin-bottom:clamp(6px,1.2dvh,12px)}
+.home-modes{margin-bottom:clamp(7px,1.4dvh,16px)}
+.intro .home-mode{min-height:0;padding:clamp(8px,1.7dvh,13px) 7px;gap:clamp(3px,.8dvh,8px)}
+.home-mode-symbol{width:clamp(28px,6dvh,45px);height:clamp(28px,6dvh,45px);font-size:clamp(17px,3.5dvh,27px)}
+.intro .home-scan{padding:clamp(9px,1.7dvh,16px) 10px;margin-bottom:clamp(5px,1dvh,8px);min-height:43px}
+.intro .home-rules{padding:clamp(9px,1.5dvh,13px);min-height:40px}
+.home-hint{margin:clamp(5px,.9dvh,12px) auto 0!important}
+.card-screen{height:100%;height:100dvh;max-height:100dvh;overflow:hidden}
+.scanner-modal{max-height:100dvh;overflow:hidden}
+.scanner-dialog{max-height:96dvh;overflow-y:auto}
+.video-wrap{max-height:46dvh;aspect-ratio:1/1;margin:auto}
+/* Solo las instrucciones y, cuando haga falta, el cuadro del lector permiten desplazamiento. */
+.rules-content{overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media (max-height:740px){
+ .intro{gap:3px}.intro-art{width:min(52vw,165px,22dvh)}
+ .intro-kicker{font-size:10px!important;letter-spacing:1.2px}
+ .home-panel{padding:10px 12px}.intro .home-mode{padding:8px 5px}
+ .intro .home-mode small{font-size:10px;line-height:1.2}.home-modes{gap:7px}
+ .home-hint{display:none}
+}
+@media (max-height:550px){
+ .intro-art{width:min(45vw,105px,19dvh)}
+ .intro .home-mode{padding:6px 5px;gap:2px}.home-mode-symbol{width:28px;height:28px;font-size:17px}
+ .intro .home-mode strong{font-size:11px}.intro .home-mode small{font-size:9px}
+ .intro .home-scan{font-size:14px;min-height:40px;padding:8px}
+ .intro .home-rules{min-height:37px;padding:8px}
+ .scanner-dialog{padding:10px}.video-wrap{max-height:32dvh}
+}
+@media (max-height:420px) and (orientation:landscape){
+ .intro-art{display:none}.intro-kicker{display:none}.intro{padding:6px 10px}
+ .home-panel{width:min(96vw,540px)}.intro .home-mode{min-height:0}.home-hint{display:none}
+}
+</style><link rel="icon" type="image/png" href="favicon.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="manifest" href="manifest.webmanifest"></head><body><section id="intro" class="intro" aria-label="Inicio GLEESTER">
+  <div class="intro-art" role="img" aria-label="Logotipo GLEESTER, espiral y mano formando la L"><img class="intro-spiral" src="gleester-espiral.png?v=4" alt="" aria-hidden="true"><img class="intro-wordmark" src="gleester-letras.png?v=4" alt="" aria-hidden="true"></div>
+  <p class="intro-kicker">EL JUEGO MUSICAL DE GLEE</p>
+  <div class="home-panel"><h1>Elige tu modalidad</h1><div class="home-modes" role="group" aria-label="Modalidad de juego">
+    <button type="button" class="home-mode selected" id="homeOriginal" aria-pressed="true"><span class="home-mode-symbol" aria-hidden="true">◉</span><strong>ORIGINAL HITS</strong><small>Ordena por el año original de la canción</small></button>
+    <button type="button" class="home-mode" id="homeGlee" aria-pressed="false"><span class="home-mode-symbol" aria-hidden="true">♫</span><strong>GLEE EXPERT</strong><small>Ordena por temporada y episodio</small></button>
+  </div><button type="button" id="startGame" class="home-scan"><span aria-hidden="true">▣</span> Escanear una carta</button>
+  <button type="button" class="home-rules" data-open-rules>ⓘ &nbsp; Cómo se juega</button>
+  <p class="home-hint">Escucha sin pistas y revela la respuesta cuando hayas colocado la carta.</p></div>
+</section><section id="cardScreen" class="card-screen hidden" aria-label="Carta GLEESTER" aria-hidden="true">
+ <div class="card-topbar"><button type="button" id="cardHome" class="card-icon" aria-label="Volver al inicio">⌂</button><span id="cardNumber" class="card-number">CARTA 001</span><button type="button" class="card-icon" data-open-rules aria-label="Ver las reglas">?</button></div>
  <div class="mode-switch" role="group" aria-label="Modalidad de juego">
-  <button id="cardOriginal" class="selected" type="button" aria-pressed="true">ORIGINAL HITS</button>
-  <button id="cardGlee" type="button" aria-pressed="false">GLEE EXPERT</button>
+  <button id="cardOriginal" class="selected" type="button" aria-pressed="true"><span class="mode-symbol" aria-hidden="true">◉</span> ORIGINAL HITS</button>
+  <button id="cardGlee" type="button" aria-pressed="false"><span class="mode-symbol" aria-hidden="true">♫</span> GLEE EXPERT</button>
  </div>
- <div class="card-stage">
+ <div class="card-stage"><div id="cardFlipFrame" class="card-flip-frame"><div class="card-flip-inner">
   <div class="spin-ring" id="cardSpiral"><img src="gleester-espiral.png?v=4" alt="" aria-hidden="true"><button type="button" id="cardPlay" class="spin-play" aria-label="Reproducir canción misteriosa" disabled><span>▶</span></button></div>
   <div id="cardAnswer" class="card-answer" aria-live="polite"></div>
- </div>
+ </div></div></div>
  <div class="card-actions"><button id="cardReveal" class="card-reveal" type="button">REVELAR RESPUESTA</button>
  <button id="cardScanAgain" class="card-next-scan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3"/></svg>SEGUIR ESCANEANDO</button></div>
  <p id="cardStatus" class="card-audio-status" role="status" aria-live="polite"></p><button id="retryAudio" type="button" class="card-audio-retry hidden">Reintentar carga del audio</button>
 </section><main><button id="backHome" type="button">← Inicio</button><header class="top"><div class="logo">gleester ♪</div><div class="pill">CATÁLOGO · 150 CARTAS</div></header><p class="lede">Dos cronologías. Una misma interpretación de Glee. Escanea una carta, escucha su audio sin pistas y sitúala en tu línea temporal.</p><button id="scanCard" type="button" class="scanbtn"><span class="scanicon" aria-hidden="true">▣</span> Escanear carta con la cámara</button><p class="label">Modalidad</p><div class="seg" role="group" aria-label="Modalidad"><button id="orig" class="active" type="button">Original Hits</button><button id="glee" type="button">Glee Expert</button></div><section class="game" aria-label="Carta actual"><div class="topline"><div class="numb" id="num">CARTA 01</div><div class="caption">SIN PISTAS · HASTA REVELAR</div></div><div class="disc" aria-hidden="true">♫</div><h1 class="mystery">Canción misteriosa</h1><p class="sub">Escucha la canción de Glee Cast y sitúa esta carta en tu línea temporal física.</p><div id="localAudioBox" class="localbox"><p class="label" id="audioLabel">CANCIÓN MISTERIOSA · CARTA 01</p><p class="localdesc">El audio se asocia a esta carta desde el panel de administración. No se muestran títulos ni intérpretes.</p><div id="localControls" class="localplayer hidden"><button type="button" class="localplay" id="localPlay" aria-label="Reproducir muestra">▶</button><input id="localSeek" class="localrange" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso de la canción"><span class="localtime" id="localTime">0:00 / --:--</span></div><p id="localStatus" class="localstatus" aria-live="polite">Preparando audio…</p><audio id="localAudio" preload="metadata" playsinline></audio></div><div id="answer" class="revealed hidden" aria-live="polite"><div class="smallhead" id="answerTag">ORIGINAL HITS</div><div class="year" id="answerYear">1981</div><div class="name" id="answerArtist">Journey</div><div class="tracktitle" id="answerTitle">Don't Stop Believin'</div><div class="explain" id="answerExtra"></div></div><div class="controls"><button id="reveal" type="button" class="mainbtn">Revelar respuesta</button></div></section><div class="foot"><strong>GLEESTER · 150 canciones.</strong> Escanea un QR de una carta para escucharla sin revelar la respuesta. Elige Original Hits o Glee Expert antes de mostrar la solución.</div></main>
+<div id="rulesModal" class="rules-modal hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" aria-hidden="true">
+ <div class="rules-dialog"><header class="rules-head"><div><span class="rules-eyebrow">GLEESTER · GUÍA DE JUEGO</span><h2 id="rulesTitle">Cómo se juega</h2></div><button type="button" id="closeRules" class="rules-close" aria-label="Cerrar instrucciones">✕</button></header>
+ <div class="rules-content">
+ <section class="rules-block"><h3>Objetivo y preparación</h3><p>Construye una línea temporal de canciones en orden y consigue <strong>10 cartas correctas</strong> para ganar. Se puede jugar individualmente o en equipos.</p><ol><li>Cada jugador/equipo recibe <strong>1 carta boca arriba y 2 fichas GLEESTER</strong>.</li><li>Dejad el resto del mazo boca abajo y las fichas especiales en el centro.</li><li>Elegid un DJ. Escanea el QR con la cámara o abre la carta desde su enlace; reproducirá la canción sin mostrar la solución.</li></ol></section>
+ <section class="rules-block"><h3>Tu turno</h3><ol><li><strong>Escuchar:</strong> reproduce la canción completa, sin mirar el reverso.</li><li><strong>Colocar:</strong> sitúa la carta boca abajo antes, después o entre las cartas de tu línea temporal.</li><li><strong>Revelar:</strong> pulsa «Revelar respuesta» o gira la carta física. Si aciertas, conservas la carta; si fallas, se descarta, salvo intercepción válida.</li><li><strong>Ganar:</strong> gana quien alcance primero 10 cartas correctas.</li></ol></section>
+ <section class="rules-block"><h3>Modalidades</h3><div class="rules-modes"><article><b>ORIGINAL HITS</b><p>Ordena por el año de publicación original que aparece en las cartas. <strong>El mismo año admite cualquier orden.</strong> Para ganar una ficha debes decir canción y artista original.</p></article><article><b>GLEE EXPERT</b><p>Ordena las actuaciones por temporada y episodio en la serie. <strong>El mismo episodio admite cualquier orden.</strong> Para ganar una ficha debes decir canción e intérprete en Glee.</p></article></div></section>
+ <section class="rules-block"><h3>Fichas especiales GLEESTER</h3><ul><li>Ganas <strong>1 ficha</strong> si identificas título e intérprete de la modalidad elegida, incluso si colocas mal la carta.</li><li>Máximo <strong>5 fichas</strong> acumuladas por jugador.</li><li><strong>1 ficha:</strong> cambia la canción actual por otra del mazo y descarta la primera.</li><li><strong>3 fichas:</strong> toma una carta nueva del mazo y colócala directamente en tu línea temporal, sin adivinar.</li><li><strong>Intercepción:</strong> antes de revelar una carta rival, di «GLEESTER» y coloca una ficha donde crees que va. Si aciertas, ganas esa carta y la añades a tu línea; si fallas, pierdes la ficha.</li></ul></section>
+ <section class="rules-block"><h3>Partida cooperativa</h3><p>Formad un solo equipo con <strong>5 fichas y 1 carta inicial</strong>. Por cada carta mal colocada, descartadla y perded una ficha. El objetivo es conseguir 10 cartas antes de quedaros sin fichas.</p></section>
+ <section class="rules-block"><h3>Duración y desempate</h3><p>Partida rápida: 6 cartas · Clásica: 10 cartas · Nationals: 15 cartas. Si hay empate, gana quien tenga más fichas; si persiste, resolvédlo con una canción de desempate.</p></section>
+ <p class="rules-quote">«Si fallas, te han slushieado; si aciertas, estás listo para Sectionals».</p>
+ <p class="rules-disclaimer">El juego se desarrolla con cartas físicas; la app reproduce las canciones y muestra las respuestas, pero no coloca ni puntúa automáticamente las cartas.</p></div>
+ </div>
+</div>
 <div id="scannerModal" class="scanner-modal hidden" role="dialog" aria-modal="true" aria-label="Escanear código QR">
   <div class="scanner-dialog">
     <div class="scanhead"><strong>Escanear carta GLEESTER</strong><button class="closecam" id="closeScanner" type="button">Cerrar ✕</button></div>
@@ -245,7 +356,7 @@ $('localPlay').addEventListener('click',async()=>{if(!localAudioUrl)return;if(lo
 $('localSeek').addEventListener('input',()=>{if(!localAudioUrl||!Number.isFinite(localAudio.duration))return;localAudio.currentTime=Math.min(Number($('localSeek').value),localAudio.duration);localUpdate()});
 localAudio.addEventListener('timeupdate',localUpdate);localAudio.addEventListener('pause',localUpdate);localAudio.addEventListener('play',localUpdate);localAudio.addEventListener('loadedmetadata',localUpdate);
 function showGame(){ $('intro').classList.add('hidden'); $('cardScreen').classList.remove('hidden'); $('cardScreen').setAttribute('aria-hidden','false'); document.body.classList.add('playing-card'); syncCardUI(); }
-$('startGame').addEventListener('click',()=>{showGame();openScanner()});
+$('startGame').addEventListener('click',openScanner);
 $('backHome').addEventListener('click',()=>{$('localAudio').pause();$('intro').classList.remove('hidden');$('cardScreen').classList.add('hidden');$('cardScreen').setAttribute('aria-hidden','true');document.body.classList.remove('playing-card')});
 if(new URLSearchParams(location.search).has('card'))showGame();
 loadRemoteAudio();
@@ -349,4 +460,29 @@ const oldChoose=choose;
 choose=function(n){oldChoose(n);syncCardUI()};
 // Actualizar el nuevo selector incluso si se llega desde una URL ?card=N.
 syncCardUI();
+
+// Selector coherente entre pantalla inicial y carta. Se conserva durante la sesión.
+const preferredMode=(()=>{try{return sessionStorage.getItem('gleester-mode')}catch{return null}})();
+function rememberMode(){try{sessionStorage.setItem('gleester-mode',mode)}catch{} }
+function syncHomeModes(){for(const [el,key] of [['homeOriginal','original'],['homeGlee','glee']]){const btn=$(el);btn.classList.toggle('selected',mode===key);btn.setAttribute('aria-pressed',String(mode===key))}}
+function setPlayerMode(next){if(mode===next){syncHomeModes();return}$(next==='original'?'orig':'glee').click();rememberMode();syncCardUI();syncHomeModes()}
+$('homeOriginal').addEventListener('click',()=>setPlayerMode('original'));
+$('homeGlee').addEventListener('click',()=>setPlayerMode('glee'));
+$('cardOriginal').addEventListener('click',()=>{rememberMode();syncHomeModes()});
+$('cardGlee').addEventListener('click',()=>{rememberMode();syncHomeModes()});
+if(preferredMode==='glee'||preferredMode==='original')setPlayerMode(preferredMode);syncHomeModes();
+function goToStart(){localAudio.pause();stopCamera();$('intro').classList.remove('hidden');$('cardScreen').classList.add('hidden');$('cardScreen').setAttribute('aria-hidden','true');document.body.classList.remove('playing-card');}
+$('cardHome').addEventListener('click',goToStart);
+
+function openRules(){const r=$('rulesModal');r.classList.remove('hidden');r.setAttribute('aria-hidden','false');$('closeRules').focus()}
+function closeRules(){const r=$('rulesModal');r.classList.add('hidden');r.setAttribute('aria-hidden','true');}
+document.querySelectorAll('[data-open-rules]').forEach(btn=>btn.addEventListener('click',openRules));
+$('closeRules').addEventListener('click',closeRules);
+$('rulesModal').addEventListener('click',e=>{if(e.target===$('rulesModal'))closeRules()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rulesModal').classList.contains('hidden'))closeRules()});
+// Mostrar solo el identificador de carta: no revela título, artista ni temporada.
+const initialCardNumber=()=>{text('cardNumber','CARTA '+String(id).padStart(3,'0'))};
+initialCardNumber();
+const baseChooseForUI=choose;
+choose=function(n){baseChooseForUI(n);initialCardNumber()};
 </script></body></html>
