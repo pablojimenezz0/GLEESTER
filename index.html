@@ -290,6 +290,123 @@ button{touch-action:manipulation}
 .scan-help,.scan-error,.scan-note,.scan-manual{display:none!important}
 .scan-retry{margin-top:12px!important}
 @media (max-width:390px){.intro-art{width:min(74vw,250px,38dvh)!important;min-height:150px!important}.intro .home-scan{font-size:16px!important}.intro .home-rules{font-size:14px!important}}
+
+/* GLEESTER 2.3 — alineación estable y respuesta visible en Safari/iPhone.
+   No dependemos de rotar el contenedor 3D del reproductor: la respuesta
+   se anima como una tarjeta independiente, centrada en el viewport. */
+.card-screen .card-stage{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  flex:none!important;
+  display:grid!important;
+  place-items:center!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  pointer-events:none;
+  z-index:2!important;
+}
+.card-screen .card-flip-frame,
+.card-screen .card-flip-inner{
+  position:absolute!important;
+  inset:0!important;
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  perspective:none!important;
+  transform:none!important;
+  transform-style:flat!important;
+  transition:none!important;
+  pointer-events:none;
+}
+.card-screen .spin-ring{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:min(88vw,55dvh,500px)!important;
+  max-height:88vw!important;
+  height:auto!important;
+  aspect-ratio:1/1;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+  opacity:1!important;
+  visibility:visible!important;
+  display:grid!important;
+  place-items:center!important;
+  pointer-events:auto;
+  z-index:1;
+}
+.card-screen .spin-ring img{inset:0}
+.card-screen .card-topbar,
+.card-screen .mode-switch,
+.card-screen .card-actions,
+.card-screen .card-audio-status,
+.card-screen .card-audio-retry{z-index:5!important}
+.card-screen .card-answer{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  transform:none!important;
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  z-index:8!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));
+  overflow:visible!important;
+  backface-visibility:visible!important;
+  -webkit-backface-visibility:visible!important;
+}
+.card-screen.is-revealed .spin-ring{
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+.card-screen.is-revealed .card-answer{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+}
+.card-screen.is-revealed .card-flip-inner{transform:none!important}
+.card-screen .card-answer .revealed[data-season]{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  width:min(88vw,52dvh,480px)!important;
+  height:auto!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:82dvh!important;
+  aspect-ratio:1/1!important;
+  overflow:auto!important;
+  margin:auto!important;
+  border-radius:12px;
+  -webkit-backface-visibility:visible!important;
+  backface-visibility:visible!important;
+  transform:none;
+  animation:gleester-card-reveal .6s cubic-bezier(.2,.82,.22,1) both;
+}
+@keyframes gleester-card-reveal{
+  0%{opacity:.15;transform:perspective(900px) rotateY(-88deg) scale(.93)}
+  58%{opacity:1}
+  100%{opacity:1;transform:perspective(900px) rotateY(0deg) scale(1)}
+}
+@media (prefers-reduced-motion:reduce){
+ .card-screen .card-answer .revealed[data-season]{animation:none!important}
+}
+
 </style><link rel="icon" type="image/png" href="favicon.png?v=4"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="manifest" href="manifest.webmanifest"></head><body><section id="intro" class="intro" aria-label="Inicio GLEESTER">
   <div class="intro-art" role="img" aria-label="Logotipo GLEESTER, espiral y mano formando la L"><img class="intro-spiral" src="gleester-espiral.png?v=4" alt="" aria-hidden="true"><img class="intro-wordmark" src="gleester-letras.png?v=4" alt="" aria-hidden="true"></div>
   <p class="intro-kicker">EL JUEGO MUSICAL DE GLEE</p>
