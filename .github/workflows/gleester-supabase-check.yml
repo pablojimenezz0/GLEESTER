@@ -1,0 +1,56 @@
+name: GLEESTER - comprobar actividad de Supabase
+
+on:
+  # Tres consultas diarias (UTC). No descarga audios ni modifica datos.
+  schedule:
+    - cron: '17 6,14,22 * * *'
+  workflow_dispatch:
+  # Permite comprobar la configuracion al instalar o modificar este workflow.
+  push:
+    paths:
+      - '.github/workflows/gleester-supabase-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar-supabase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Leer la configuracion publica del juego
+        uses: actions/checkout@v4
+
+      - name: Consultar una carta de GLEESTER
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Usar el Supabase que ya esta configurado en la web.
+          # Evita almacenar contrasenas o duplicar las claves publicas.
+          SUPABASE_URL="$(sed -nE 's/.*supabaseUrl: *"([^"]+)".*/\1/p' config.js)"
+          SUPABASE_KEY="$(sed -nE 's/.*supabaseAnonKey: *"([^"]+)".*/\1/p' config.js)"
+
+          if [[ -z "$SUPABASE_URL" || -z "$SUPABASE_KEY" ]]; then
+            echo "::error::No se ha encontrado la URL o la clave publica de Supabase."
+            exit 1
+          fi
+
+          case "$SUPABASE_URL" in
+            https://*.supabase.co) ;;
+            *) echo "::error::La URL de Supabase no es valida."; exit 1 ;;
+          esac
+
+          RESPONSE="$(curl --fail-with-body --silent --show-error \
+            --retry 2 --max-time 25 \
+            --header "apikey: $SUPABASE_KEY" \
+            --header "Authorization: Bearer $SUPABASE_KEY" \
+            --header "Accept: application/json" \
+            "${SUPABASE_URL%/}/rest/v1/card_audio?select=card_id&card_id=eq.1")"
+
+          if ! jq -e 'type == "array" and length == 1 and .[0].card_id == 1' <<< "$RESPONSE" > /dev/null; then
+            echo "::error::Supabase no ha devuelto la carta 1 correctamente."
+            exit 1
+          fi
+
+          echo "OK: consulta de base de datos completada; carta 1 disponible."
